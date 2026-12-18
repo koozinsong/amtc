@@ -1,0 +1,23 @@
+{
+ "v": 1,
+ "id": "2026-12-20",
+ "date": "2026-12-20",
+ "status": "open",
+ "rev": 1,
+ "settings": {
+  "startTime": "07:00",
+  "endTime": "11:00",
+  "matchMinutes": 30,
+  "breakMinutes": 0,
+  "courts": 1,
+  "minWomenDoubles": 1,
+  "courtNames": [
+   "3"
+  ]
+ },
+ "attendance": {},
+ "schedule": null,
+ "done": {},
+ "results": {},
+ "createdAt": "2026-12-18T01:55:04.987Z"
+}
