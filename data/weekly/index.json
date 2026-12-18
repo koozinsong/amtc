@@ -9,15 +9,6 @@
    "startTime": "07:00",
    "endTime": "11:00",
    "courtsLabel": "코트 1면"
-  },
-  {
-   "id": "2026-12-19",
-   "date": "2026-12-19",
-   "courts": 2,
-   "matchMinutes": 30,
-   "startTime": "18:00",
-   "endTime": "22:00",
-   "courtsLabel": "코트 2면"
   }
  ],
  "past": [],
@@ -26,6 +17,6 @@
   "d7n39b9": 3
  },
  "proxy": "https://script.google.com/macros/s/AKfycbzBXkGcHmmYgN8s5LOFvWvyXIBqsVw13PU3wt5IYYNNtIUIg2GOwhvB08zCuSeJsz_GrA/exec",
- "updatedAt": "2026-12-18T01:55:10.978Z",
+ "updatedAt": "2026-12-18T01:56:10.095Z",
  "levelsAt": "2026-12-18T01:55:10.978Z"
 }
