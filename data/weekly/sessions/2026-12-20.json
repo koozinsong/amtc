@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 60,
+ "rev": 61,
  "settings": {
   "startTime": "07:00",
   "endTime": "12:00",
@@ -185,8 +185,10 @@
    }
   ]
  },
- "done": {},
+ "done": {
+  "s3c1": true
+ },
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T23:14:06.433Z"
+ "updatedAt": "2026-12-18T23:15:27.776Z"
 }
