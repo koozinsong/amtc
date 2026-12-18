@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 77,
+ "rev": 78,
  "settings": {
   "startTime": "07:00",
   "endTime": "12:00",
@@ -162,12 +162,12 @@
     "slot": 6,
     "court": 1,
     "aIds": [
-     "p:d7n39b9",
+     "p:vfarder",
      "p:g:1xdr3gy"
     ],
     "bIds": [
      "p:g:1dd10t0",
-     "p:vfarder"
+     "p:d7n39b9"
     ]
    },
    {
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T23:53:49.221Z"
+ "updatedAt": "2026-12-18T23:53:59.839Z"
 }
