@@ -10,6 +10,96 @@
       "note": "",
       "active": true,
       "ntrpEnc": "IBOPr0EmPLQPo0r5.Io7HHzAi2aPFdhSb2MlBHububw=="
+    },
+    {
+      "id": "i46yuk0",
+      "name": "서희연",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true
+    },
+    {
+      "id": "5fmcmmn",
+      "name": "임영균",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "4.0",
+      "active": true
+    },
+    {
+      "id": "zl3dxw4",
+      "name": "이종민",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true
+    },
+    {
+      "id": "dmesgcq",
+      "name": "박미정",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.0",
+      "active": true
+    },
+    {
+      "id": "zwmdgdl",
+      "name": "이아름",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true
+    },
+    {
+      "id": "lfv3spd",
+      "name": "이고은",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true
+    },
+    {
+      "id": "g7tkz2l",
+      "name": "정현규",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "4.0",
+      "active": true
+    },
+    {
+      "id": "9kvp25r",
+      "name": "김범택",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true
+    },
+    {
+      "id": "vfarder",
+      "name": "윤원진",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true
     }
   ],
   "settings": {
@@ -46,6 +136,6 @@
   "schedule": null,
   "results": {},
   "editMode": false,
-  "publishedAt": "2026-12-18T01:27:32.393Z",
-  "ghTokenEnc": "L8U/Rk1Cvzsy0Xfu.SiygUY4GfPLG/tQYPu86MhhMrPO7rldcN4l+XWus1SgWtmm9aaAtYHaNB7w2JImWCE9/z9B/nI5D7PxGl8KRaPxZfkwtArhVNsvqWu0pcO0EhLd0iFN9dRtFC4UpoCD1tBqOfMGi1IsdmeBDKQ=="
+  "publishedAt": "2026-12-18T02:08:36.558Z",
+  "ghTokenEnc": "ZcnqE8Czl2b47Y5O.EDuyrJFo/IAtwcCrbBPHjHvP5p93PBW3Y46QXivGoddESFtktqtYdz2/2ZiA4kWVeWGkZkIedVi843zK5N5xCdFtkVYcOK72ZHaFWRj0De6LnG4RjvfLTsGVhA45N80g3kLXd5tWorgALyjPOA=="
 }
