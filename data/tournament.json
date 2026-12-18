@@ -2,7 +2,7 @@
   "players": [
     {
       "id": "d7n39b9",
-      "name": "고서영",
+      "name": "서영",
       "gender": "F",
       "from": "",
       "until": "",
@@ -13,7 +13,7 @@
     },
     {
       "id": "i46yuk0",
-      "name": "서희연",
+      "name": "희연",
       "gender": "F",
       "from": "",
       "until": "",
@@ -23,7 +23,7 @@
     },
     {
       "id": "5fmcmmn",
-      "name": "임영균",
+      "name": "영균",
       "gender": "M",
       "from": "",
       "until": "",
@@ -33,7 +33,7 @@
     },
     {
       "id": "zl3dxw4",
-      "name": "이종민",
+      "name": "종민",
       "gender": "M",
       "from": "",
       "until": "",
@@ -43,7 +43,7 @@
     },
     {
       "id": "dmesgcq",
-      "name": "박미정",
+      "name": "미정",
       "gender": "F",
       "from": "",
       "until": "",
@@ -53,7 +53,7 @@
     },
     {
       "id": "zwmdgdl",
-      "name": "이아름",
+      "name": "아름",
       "gender": "F",
       "from": "",
       "until": "",
@@ -63,7 +63,7 @@
     },
     {
       "id": "lfv3spd",
-      "name": "이고은",
+      "name": "고은",
       "gender": "F",
       "from": "",
       "until": "",
@@ -73,7 +73,7 @@
     },
     {
       "id": "g7tkz2l",
-      "name": "정현규",
+      "name": "현규",
       "gender": "M",
       "from": "",
       "until": "",
@@ -83,7 +83,7 @@
     },
     {
       "id": "9kvp25r",
-      "name": "김범택",
+      "name": "범택",
       "gender": "M",
       "from": "",
       "until": "",
@@ -93,7 +93,7 @@
     },
     {
       "id": "vfarder",
-      "name": "윤원진",
+      "name": "원진",
       "gender": "M",
       "from": "",
       "until": "",
@@ -136,6 +136,6 @@
   "schedule": null,
   "results": {},
   "editMode": false,
-  "publishedAt": "2026-12-18T02:08:36.558Z",
-  "ghTokenEnc": "ZcnqE8Czl2b47Y5O.EDuyrJFo/IAtwcCrbBPHjHvP5p93PBW3Y46QXivGoddESFtktqtYdz2/2ZiA4kWVeWGkZkIedVi843zK5N5xCdFtkVYcOK72ZHaFWRj0De6LnG4RjvfLTsGVhA45N80g3kLXd5tWorgALyjPOA=="
+  "publishedAt": "2026-12-18T02:40:46.255Z",
+  "ghTokenEnc": "wQQwkpU59adHMMAa.7Ybyg1HSRFP8lgTdx+NlcXkAjZfJpXw9ZAphUpKoJO+PKgB9lWJUhSwAlUfnh1zsOKd/F0+pFD6Ktq2enNCmIWgvjflsA1crG+4l/xWmCYQxZgFUaPGFTeIJNw/LwybQyyywUtkzmEn+7k3+Pw=="
 }
