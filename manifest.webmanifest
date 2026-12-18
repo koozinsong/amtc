@@ -1,0 +1,17 @@
+{
+  "name": "AMTC",
+  "short_name": "AMTC",
+  "description": "AMTC (Acha Mountain Tennis Club) — 정기 모임 참석·대진표, 대회, 코트 예약",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f6e6a",
+  "theme_color": "#0f6e6a",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

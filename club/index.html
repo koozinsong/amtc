@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMTC · Acha Mountain Tennis Club</title>
+<meta name="description" content="아차산 자락에서 주말마다 혼복을 치는 테니스 클럽, AMTC.">
+<meta name="theme-color" content="#0a524f">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AMTC · Acha Mountain Tennis Club">
+<meta property="og:description" content="아차산 자락, 주말, 혼복.">
+<meta property="og:url" content="https://koozinsong.github.io/amtc/club/">
+<meta property="og:image" content="https://koozinsong.github.io/amtc/assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+  :root { --deep: #062f2e; --court: #0f6e6a; --mist: #8fd0c5; --paper: #f1f5f3; --ink: #1a2624; --muted: #586865; --ball: #f3d250; --rule: #d5e0dc;
+    --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; --body: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: inherit; }
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: start center; color: #fff; overflow: hidden; background: #083f3d url("../assets/cover.svg") center bottom / cover no-repeat; }
+  .hero-in { padding: clamp(72px, 16vh, 150px) 20px 0; text-align: center; }
+  .hero h1 { margin: 0; font: 700 clamp(88px, 22vw, 230px) / .86 var(--display); letter-spacing: .12em; margin-right: -.12em; text-shadow: 0 6px 30px rgba(4, 30, 32, .45); }
+  .hero .full { margin: 18px 0 0; font: 600 clamp(14px, 2.2vw, 22px) / 1.2 var(--display); letter-spacing: .36em; text-transform: uppercase; }
+  .hero .three { margin: clamp(26px, 5vh, 48px) 0 0; font-size: clamp(17px, 2.4vw, 22px); font-weight: 700; letter-spacing: .08em; }
+  .hero .three i { display: inline-block; width: 7px; height: 7px; margin: 0 .7em .15em; border-radius: 50%; background: var(--ball); }
+  .enter { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: inline-flex; align-items: center; min-height: 48px; padding: 10px 26px; border-radius: 999px; background: #fff; color: var(--deep); font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 30px -12px rgba(4, 30, 32, .7); }
+  .enter:hover { background: var(--ball); }
+  main { max-width: 760px; margin: 0 auto; padding: clamp(48px, 9vw, 96px) 22px; }
+  .row { display: grid; grid-template-columns: minmax(92px, 150px) 1fr; gap: 10px 26px; padding: 26px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+  .row:last-of-type { border-bottom: 1px solid var(--rule); }
+  .row h2 { margin: 0; font: 700 clamp(30px, 6vw, 44px) / 1 var(--body); color: var(--court); letter-spacing: -.01em; }
+  .row p { margin: 0; font-size: 17px; }
+  .next { margin-top: 40px; padding: 20px 22px; border-radius: 14px; background: var(--deep); color: #fff; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+  .next b { font: 600 15px / 1 var(--display); letter-spacing: .3em; color: var(--ball); text-transform: uppercase; }
+  .next span { font-size: 18px; font-weight: 700; }
+  .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--rule); background: #fff; font-weight: 700; text-decoration: none; }
+  .links a:hover { border-color: var(--court); color: var(--court); }
+  footer { padding: 0 22px 48px; text-align: center; color: var(--muted); font: 600 13px / 1 var(--display); letter-spacing: .3em; }
+  a:focus-visible { outline: 3px solid var(--ball); outline-offset: 3px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 6px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1, .hero .full, .hero .three { opacity: 0; transform: translateY(14px); animation: up .8s cubic-bezier(.2, .7, .2, 1) forwards; }
+    .hero .full { animation-delay: .15s; } .hero .three { animation-delay: .3s; }
+    @keyframes up { to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <h1>AMTC</h1>
+    <p class="full" lang="en">Acha Mountain Tennis Club</p>
+    <p class="three">아차산<i></i>주말<i></i>혼복</p>
+  </div>
+  <a class="enter" href="../">모임·대진표 보러 가기</a>
+</header>
+<main>
+  <section class="row"><h2>아차산</h2><p>아차산 자락 코트에서 모입니다. 능선이 보이는 날은 공도 더 잘 보입니다.</p></section>
+  <section class="row"><h2>주말</h2><p>평일은 각자 바쁘니, 주말에 모여서 칩니다. 올 수 있는 날에 참석만 눌러 두면 됩니다.</p></section>
+  <section class="row"><h2>혼복</h2><p>혼합 복식이 기본입니다. 대진은 참석한 사람에 맞춰 그날그날 고르게 짭니다.</p></section>
+  <div class="next" id="next"><b>Next</b><span>다음 모임 날짜는 앱에서 확인해 주세요.</span></div>
+  <nav class="links" aria-label="바로가기">
+    <a href="../#weekly">정기 모임</a>
+    <a href="../#tournament">대회</a>
+    <a href="../#courts">코트 예약</a>
+  </nav>
+</main>
+<footer>AMTC · ACHA MOUNTAIN TENNIS CLUB</footer>
+<script>
+(function () {
+  'use strict';
+  /* 다음 모임 (읽기 전용, 실패하면 기본 문구 유지) */
+  fetch('../data/weekly/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !Array.isArray(d.sessions)) return;
+    var today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    var s = d.sessions.filter(function (x) { return x && x.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+    if (!s) return;
+    var p = s.date.split('-').map(Number), wd = '일월화수목금토'[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
+    document.querySelector('#next span').textContent = p[1] + '월 ' + p[2] + '일 (' + wd + ') ' + s.startTime + '~' + s.endTime + (s.courts ? ' · 코트 ' + s.courts + '면' : '');
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
