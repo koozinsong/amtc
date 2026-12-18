@@ -455,6 +455,11 @@ body.editor .tabs button.active { border-bottom-color: var(--ball); }
 .wk-admin-rows { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; }
 .wk-admin-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fbfaf6; }
 .wk-admin-row .sub { flex: 1; }
+.wk-admin-row { flex-wrap: wrap; }
+.wk-admin-row .sub { min-width: 140px; }
+form.wk-retime { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--rule); }
+form.wk-retime label.inline input { width: auto; }
+form.wk-retime .hint { flex-basis: 100%; margin: 0; }
 button.wk-del { border-color: var(--danger); color: var(--danger); background: #fff; font-weight: 700; }
 button.wk-del:hover { background: var(--danger-bg); }
 /* 게스트는 주황 계열로 구별 */

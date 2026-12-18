@@ -1931,6 +1931,69 @@
     while (i < hours.length) { const v = cb[String(hours[i])] ?? s.courts; let j = i; while (j + 1 < hours.length && (cb[String(hours[j + 1])] ?? s.courts) === v) j++; parts.push(`${hours[i]}~${hours[j] + 1}시 ${v}면`); i = j + 1; }
     return parts.length === 1 ? `코트 ${parts[0].replace(/^\S+ /, '')}` : '코트 ' + parts.join(' · ');
   }
+  /*RETIME-BEGIN*/
+  /** 정기 모임 시간 변경 (순수 함수 · 입력 문서는 건드리지 않는다): 시작·종료를 따로 옮기고, 이미 만든 경기는 실제 시각을 그대로 둔다.
+   *  - 대진이 있으면 시작은 (경기+휴식)분 단위로만 옮긴다 → 경기의 slot 을 그만큼 밀고 id(s{slot}c{court})·완료·점수의 키를 새 id 로 옮긴다. 새 시간 밖의 경기는 뺀다 (그 완료·점수도)
+   *  - 시간대별 코트 수·번호(courtsByHour·courtNamesByHour)는 남는 시각은 그대로, 새로 생긴 시각은 가장 가까운 기존 시각의 값을 따른다
+   *  - 참석(attendance)·inputHash·그 밖의 칸은 그대로. 반환 { doc, dropped, droppedPlayed, shift } | { unchanged: true, … } | { error } */
+  function wkRetimeDoc(doc, newStart, newEnd) {
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return { error: '모임 파일을 읽지 못했습니다.' };
+    if (doc.tour) return { error: '대회 시간은 대회 화면의 수정에서 바꿉니다.' };
+    const T = /^([01]\d|2[0-3]):[0-5]\d$/, TL = /^\d{2}:\d{2}$/; newStart = String(newStart || ''); newEnd = String(newEnd || '');
+    if (!T.test(newStart) || !T.test(newEnd) || toMin(newStart) >= toMin(newEnd)) return { error: '시작·종료 시각을 확인하세요.' };
+    const os = doc.settings && typeof doc.settings === 'object' ? doc.settings : {};
+    const oldStart = TL.test(os.startTime || '') ? os.startTime : '18:00', oldEnd = TL.test(os.endTime || '') ? os.endTime : '22:00'; // assertWeekly 와 같은 기본값
+    const mm = Math.max(5, parseInt(os.matchMinutes, 10) || 30), br = Math.max(0, parseInt(os.breakMinutes, 10) || 0), step = mm + br;
+    const oldSt = { ...os, startTime: oldStart, endTime: oldEnd, matchMinutes: mm, breakMinutes: br }, newSt = { ...oldSt, startTime: newStart, endTime: newEnd };
+    const n = maxSlots(newSt); if (n < 1) return { error: `시간이 너무 짧습니다 · 한 경기(${mm}분)는 들어가야 합니다.` }; if (n > 100) return { error: '시간이 너무 깁니다.' };
+    if (newStart === oldStart && newEnd === oldEnd) return { unchanged: true, dropped: [], droppedPlayed: 0, shift: 0 };
+    const out = JSON.parse(JSON.stringify(doc)); const st = out.settings = out.settings && typeof out.settings === 'object' ? out.settings : {};
+    const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    // 대진: slot 을 밀고 id·완료·점수 키를 새로 만든다 (새 객체에 옮겨 담으므로 순서에 따라 덮어쓰는 일이 없다)
+    const sch = out.schedule && typeof out.schedule === 'object' ? out.schedule : null; const ms = sch && Array.isArray(sch.matches) ? sch.matches : [];
+    const dropped = []; let droppedPlayed = 0, shift = 0;
+    if (ms.length) {
+      const d = toMin(oldStart) - toMin(newStart);
+      if (d % step) return { error: `대진이 있는 모임은 시작을 ${step}분 단위로만 옮길 수 있습니다 (지금 ${oldStart} 시작). 종료는 자유롭게 바꿀 수 있습니다.` };
+      shift = d / step; // 양수 = 더 일찍 시작 (기존 경기의 slot 이 그만큼 뒤로)
+      const done = out.done && typeof out.done === 'object' ? out.done : {}, results = out.results && typeof out.results === 'object' ? out.results : {};
+      const nd = {}, nr = {}, kept = [], used = new Set();
+      for (const m of ms) {
+        if (!m || !Number.isInteger(m.slot)) { kept.push(m); continue; } // 형식이 틀린 항목은 손대지 않는다 (읽을 때 assertWeekly 가 버린다)
+        const oldId = String(m.id); used.add(oldId); const slot = m.slot + shift;
+        if (slot < 0 || slot >= n) { dropped.push(m); if ((own(done, oldId) && done[oldId] === true) || (own(results, oldId) && results[oldId] != null)) droppedPlayed++; continue; }
+        const id = 's' + slot + 'c' + m.court; kept.push({ ...m, id, slot });
+        if (own(done, oldId)) nd[id] = done[oldId]; if (own(results, oldId)) nr[id] = results[oldId];
+      }
+      if (shift === 0) { for (const k of Object.keys(done)) if (!used.has(k) && !own(nd, k)) nd[k] = done[k]; for (const k of Object.keys(results)) if (!used.has(k) && !own(nr, k)) nr[k] = results[k]; } // 대진에 없는 키: id 가 안 바뀌면 그대로, 바뀌면 엉뚱한 경기에 붙지 않게 버린다
+      if (out.done != null || Object.keys(nd).length) out.done = nd; if (out.results != null || Object.keys(nr).length) out.results = nr;
+      if (kept.length) { sch.matches = kept; if (Number.isInteger(sch.fromSlot)) sch.fromSlot = Math.min(n, Math.max(0, sch.fromSlot + shift)); } // fromSlot('여기부터 다시 짰다')도 같은 만큼
+      else out.schedule = null; // 남은 경기가 없으면 '대진 생성'부터 다시
+    }
+    // 시간대별 코트 수·번호: 키가 시(時)라서 시각 범위에 맞춘다 (남는 시각은 지금 실제로 쓰이는 값 그대로, 새로 열린 시각은 가장 가까운 기존 시각의 값)
+    const hoursOf = (s) => { const set = new Set(wkHours(s)); const a = toMin(s.startTime), k = Math.min(maxSlots(s), 200); for (let i = 0; i < k; i++) set.add(Math.floor((a + i * step) / 60)); return [...set].sort((x, y) => x - y); }; // 온전한 시 + 반쪽만 걸쳐도 시간대(slot)가 시작하는 시 — courtsAtSlot·wkCourtLabel 이 slot 시작 시각의 시(時)로 찾으므로 그 시의 값도 지켜야 한다
+    const oh = hoursOf(oldSt), nh = hoursOf(newSt); const near = (h) => (!oh.length ? h : h < oh[0] ? oh[0] : h > oh[oh.length - 1] ? oh[oh.length - 1] : h);
+    const cbOld = os.courtsByHour && typeof os.courtsByHour === 'object' && !Array.isArray(os.courtsByHour) ? os.courtsByHour : null;
+    if (cbOld) {
+      const base = Math.max(1, parseInt(os.courts, 10) || 0); const at = (h) => { const v = cbOld[String(h)]; return Number.isInteger(v) && v >= 0 ? v : base; };
+      const cb = {}; let mx = 0; for (const h of nh) { const v = at(near(h)); cb[String(h)] = v; mx = Math.max(mx, v); }
+      if (nh.length && !mx) return { error: '새 시간에는 코트가 있는 시간대가 없습니다.' };
+      if (nh.length) st.courts = mx; // 생성 폼과 같게: courts = 가장 많은 시간대의 수, 전부 같으면 courtsByHour 는 두지 않는다
+      if (new Set(Object.values(cb)).size > 1) st.courtsByHour = cb; else delete st.courtsByHour;
+    }
+    const nbOld = os.courtNamesByHour && typeof os.courtNamesByHour === 'object' && !Array.isArray(os.courtNamesByHour) ? os.courtNamesByHour : null;
+    if (nbOld) {
+      const by = {}; for (const h of nh) { const v = wkCleanCourtNames(nbOld[String(near(h))]); if (v) by[String(h)] = v; }
+      const keys = Object.keys(by);
+      if (!keys.length) delete st.courtNamesByHour;
+      else if (!wkCleanCourtNames(os.courtNames) && keys.length === nh.length && keys.every((k) => by[k].join('|') === by[keys[0]].join('|'))) { st.courtNames = by[keys[0]]; delete st.courtNamesByHour; } // 모든 시각이 같으면 공통 번호로 (코트 번호 입력과 같은 규칙)
+      else st.courtNamesByHour = by;
+    }
+    st.startTime = newStart; st.endTime = newEnd;
+    out.rev = (doc.rev | 0) + 1; out.updatedAt = new Date().toISOString();
+    return { doc: out, dropped, droppedPlayed, shift };
+  }
+  /*RETIME-END*/
   /** 게스트 구력 → 내부 NTRP (참석 데이터 lv 에 저장, 화면에는 구력만 보인다. 예전에 NTRP 로 넣은 값은 가장 가까운 구간으로 표시만 하고 값은 그대로 둔다) */
   const WK_CAREER = [['1~3년', 2.5], ['4~6년', 3], ['7~9년', 3.5], ['10년 이상', 4]];
   const wkCareerLv = (lv) => (lv <= 2.5 ? 2.5 : lv <= 3 ? 3 : lv <= 3.5 ? 3.5 : 4);
@@ -1951,7 +2014,7 @@
   function wkSetIndex(idx) {
     if (idx && typeof idx === 'object') {
       const lv = {}; if (idx.levels && typeof idx.levels === 'object') for (const [k, v] of Object.entries(idx.levels)) if (ID_RE.test(k) && Number.isFinite(Number(v))) lv[k] = Number(v);
-      W.index = { v: 1, levels: lv, levelsAt: String(idx.levelsAt || '').slice(0, 30), proxy: PROXY_RE.test(String(idx.proxy || '')) ? String(idx.proxy) : '', past: (Array.isArray(idx.past) ? idx.past : []).filter((x) => SESSION_RE.test(String(x))), sessions: (Array.isArray(idx.sessions) ? idx.sessions : []).filter((s) => s && SESSION_RE.test(String(s.id || '')) && !TOUR_ID_RE.test(String(s.id)) && /^\d{4}-\d{2}-\d{2}$/.test(String(s.date || ''))).map((s) => ({ id: String(s.id), date: String(s.date), courts: s.courts | 0, matchMinutes: s.matchMinutes | 0, courtsLabel: String(s.courtsLabel || '').slice(0, 60) })), tours: wkCleanTours(idx.tours) }; W.indexErr = '';
+      W.index = { v: 1, levels: lv, levelsAt: String(idx.levelsAt || '').slice(0, 30), proxy: PROXY_RE.test(String(idx.proxy || '')) ? String(idx.proxy) : '', past: (Array.isArray(idx.past) ? idx.past : []).filter((x) => SESSION_RE.test(String(x))), sessions: (Array.isArray(idx.sessions) ? idx.sessions : []).filter((s) => s && SESSION_RE.test(String(s.id || '')) && !TOUR_ID_RE.test(String(s.id)) && /^\d{4}-\d{2}-\d{2}$/.test(String(s.date || ''))).map((s) => ({ id: String(s.id), date: String(s.date), courts: s.courts | 0, matchMinutes: s.matchMinutes | 0, ...(TIME_RE.test(String(s.startTime || '')) && TIME_RE.test(String(s.endTime || '')) ? { startTime: String(s.startTime), endTime: String(s.endTime) } : {}), courtsLabel: String(s.courtsLabel || '').slice(0, 60) })), tours: wkCleanTours(idx.tours) }; W.indexErr = '';
     } else { W.index = { v: 1, proxy: '', sessions: [], tours: [] }; W.indexErr = WK_MOCK ? '' : (document.body.classList.contains('editor') ? '아직 모임 목록 파일이 없습니다. 위에서 첫 모임을 만들면 생깁니다.' : '아직 만들어진 정기 모임이 없습니다.'); }
   }
   async function weeklyRefresh() {
@@ -2187,7 +2250,7 @@
     const editor = document.body.classList.contains('editor'); const list = wkSessions(); const doc = W.doc;
     const ls = $('#wk-levels-status'); if (ls) { const n = Object.keys(W.index?.levels || {}).length; ls.textContent = !W.index ? '' : n ? `${n}명 반영${W.index.levelsAt ? ' · ' + new Date(W.index.levelsAt).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}` : '아직 반영 안 됨 — 대진에 NTRP 가 고려되지 않습니다'; }
     const pi = $('#wk-form-proxy [name=proxy]'); if (pi && !pi.value && W.index?.proxy && document.activeElement !== pi) pi.value = W.index.proxy; // 현재 주소를 미리 채움 (빈 칸으로 저장돼 주소가 지워지는 사고 방지)
-    const al = $('#wk-admin-list'); if (al) { al.innerHTML = list.length ? `<div class="wk-admin-rows">${list.map((s) => `<div class="wk-admin-row"><b>${esc(fmtDate(s.date))}</b><span class="sub">${esc(s.date)} · ${esc(s.courtsLabel || `코트 ${s.courts}면`)} · ${s.matchMinutes}분${W.id === s.id && W.doc ? ` · 참석 ${Object.keys(W.doc.attendance).length}명${W.doc.schedule ? ' · 대진 있음' : ''}` : ''}</span><button class="small wk-del" data-wk-del="${esc(s.id)}">🗑 삭제</button></div>`).join('')}</div>` : '<p class="hint">만든 모임이 없습니다.</p>'; const pi = $('#wk-form-proxy [name=proxy]'); if (pi && document.activeElement !== pi) pi.value = W.index?.proxy || ''; }
+    const al = $('#wk-admin-list'); if (al) { const typing = W.retime && document.activeElement && al.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'; /* 시간 수정 칸에 입력 중이면 다시 그리지 않는다 (포커스 유지) */ if (!typing) al.innerHTML = list.length ? `<div class="wk-admin-rows">${list.map((s) => { const rt = W.retime && W.retime.id === s.id ? W.retime : null; const past = s.date < ymdOf(); return `<div class="wk-admin-row"><b>${esc(fmtDate(s.date))}</b><span class="sub">${esc(s.date)}${s.startTime && s.endTime ? ` · ${esc(s.startTime)}~${esc(s.endTime)}` : ''} · ${esc(s.courtsLabel || `코트 ${s.courts}면`)} · ${s.matchMinutes}분${W.id === s.id && W.doc ? ` · 참석 ${Object.keys(W.doc.attendance).length}명${W.doc.schedule ? ' · 대진 있음' : ''}` : ''}</span>${past ? '' : `<button class="small wk-retime-btn${rt ? ' on' : ''}" data-wk-retime="${esc(s.id)}">⏱ 시간 수정</button>`}<button class="small wk-del" data-wk-del="${esc(s.id)}">🗑 삭제</button>${rt ? `<form class="wk-retime" data-wk-retime-form="${esc(s.id)}" autocomplete="off"><label class="inline">시작 <input name="startTime" type="time" value="${esc(rt.start)}" required ${rt.busy ? 'disabled' : ''}></label><label class="inline">종료 <input name="endTime" type="time" value="${esc(rt.end)}" required ${rt.busy ? 'disabled' : ''}></label><button type="submit" class="small primary" ${rt.busy ? 'disabled' : ''}>${rt.busy ? '저장 중…' : '저장'}</button><button type="button" class="small" data-wk-retime-cancel ${rt.busy ? 'disabled' : ''}>취소</button><span class="hint">참석·대진·완료·점수는 그대로 두고 시간만 바꿉니다. 이미 만든 경기는 원래 시각 그대로이며, 새 시간 밖의 경기는 빠집니다. 대진이 있으면 시작은 경기 시간(${s.matchMinutes || 30}분) 단위로만 옮길 수 있습니다.</span></form>` : ''}</div>`; }).join('')}</div>` : '<p class="hint">만든 모임이 없습니다.</p>'; const pi = $('#wk-form-proxy [name=proxy]'); if (pi && document.activeElement !== pi) pi.value = W.index?.proxy || ''; }
     const tourView = W.kind === 'tour'; // 대회 탭에서 보는 중: 날짜 칩 대신 대회 제목
     if (!W.index) { box.innerHTML = '<p class="hint">불러오는 중…</p>'; return; }
     if (!tourView && W.indexErr && !list.length) { box.innerHTML = `<p class="hint">${esc(W.indexErr)}</p>`; return; }
@@ -2272,7 +2335,13 @@
     if (await tourViewClick(t)) return; // 대회 화면의 팀 구성·수정·삭제
     await wkScheduleClick(t);
   });
-  $('#wk-admin-list')?.addEventListener('click', async (e) => { const del = e.target.closest('[data-wk-del]'); if (del) await wkDeleteSession(del.dataset.wkDel); });
+  $('#wk-admin-list')?.addEventListener('click', async (e) => {
+    const del = e.target.closest('[data-wk-del]'); if (del) { await wkDeleteSession(del.dataset.wkDel); return; }
+    const rt = e.target.closest('[data-wk-retime]'); if (rt) { if (W.retime?.busy) return; const id = rt.dataset.wkRetime; if (W.retime?.id === id) W.retime = null; else { const ent = wkSessions().find((x) => x.id === id); const d = W.id === id && W.doc ? W.doc : W.cache[id]; const st = d ? wkSettings(d) : null; W.retime = { id, start: st?.startTime || ent?.startTime || '18:00', end: st?.endTime || ent?.endTime || '22:00', busy: false, touched: false }; if (!d) wkReadSession(id).then((raw) => { const r = W.retime, ss = raw && raw.settings; if (!ss || !r || r.id !== id || r.busy || r.touched || !TIME_RE.test(ss.startTime || '') || !TIME_RE.test(ss.endTime || '')) return; r.start = ss.startTime; r.end = ss.endTime; const f = document.querySelector(`#wk-admin-list [data-wk-retime-form="${id}"]`); if (f) { f.elements.startTime.value = r.start; f.elements.endTime.value = r.end; } }).catch(() => {}); /* 화면에 안 불러온 모임은 파일의 실제 시각으로 채운다 (목록 값이 낡았을 수 있다) */ } renderWeeklyView(); return; } // 시간 수정 칸 열기·닫기
+    if (e.target.closest('[data-wk-retime-cancel]')) { if (W.retime?.busy) return; W.retime = null; renderWeeklyView(); }
+  });
+  $('#wk-admin-list')?.addEventListener('input', (e) => { const f = e.target.closest('[data-wk-retime-form]'); if (!f || !W.retime || W.retime.id !== f.dataset.wkRetimeForm) return; W.retime.touched = true; if (e.target.name === 'startTime') W.retime.start = e.target.value; else if (e.target.name === 'endTime') W.retime.end = e.target.value; }); // 다시 그려도 입력값 유지
+  $('#wk-admin-list')?.addEventListener('submit', async (e) => { const f = e.target.closest('[data-wk-retime-form]'); if (!f) return; e.preventDefault(); if (W.retime?.busy) return; const fd = new FormData(f); await wkRetimeSession(f.dataset.wkRetimeForm, String(fd.get('startTime') || ''), String(fd.get('endTime') || '')); });
   $('#wk-view')?.addEventListener('input', (e) => { if (e.target.id === 'wk-guest-name' && W.edit) W.edit.name = e.target.value; });
   $('#wk-view')?.addEventListener('change', (e) => { if (tourViewChange(e.target)) return; if (e.target.id === 'wk-me') { W.me = e.target.value || ''; if (W.me) localStorage.setItem('amtc.me', W.me); else localStorage.removeItem('amtc.me'); renderWeeklyView(); } });
   $('#wk-view')?.addEventListener('submit', async (e) => { const f = e.target; if (f.id !== 'wk-cn-form') return; e.preventDefault(); if (!W.doc || wkClosed(W.doc) || !wkCanWrite()) return; if (TOUR_ID_RE.test(W.doc.id) && !(await wkRequireAuth('tour'))) return; /* 대회의 코트 번호는 비밀번호 */ const fd = new FormData(f); const keyOf = {}; f.querySelectorAll('input[name^="cnh_"]').forEach((i) => { const k = +i.name.slice(4); keyOf[k] = i.name; }); const starts = Object.keys(keyOf).map(Number).sort((a, b) => a - b); const inputOf = (h) => { let pick = null; for (const k of starts) if (k <= h) pick = k; return pick == null ? null : keyOf[pick]; }; // 그 시각이 속한 구간의 입력칸 (구간 시작이 h 이하인 것 중 마지막)
@@ -3088,6 +3157,47 @@
       } catch { ok = false; }
     }
     if (!ok) toast('파일 삭제는 실패했지만 목록에서는 뺐습니다'); return ok;
+  }
+  /** 관리자: 이미 만든 정기 모임의 시작·종료 시각만 바꾼다 (참석·대진·완료·점수·코트 번호는 그대로 — 규칙은 wkRetimeDoc). 저장할 때 최신 파일을 다시 읽어 그 위에 적용하므로 그사이 멤버가 저장한 참석·완료가 사라지지 않는다 */
+  async function wkRetimeSession(id, start, end) {
+    if (!SESSION_RE.test(id) || TOUR_ID_RE.test(id)) return;
+    const path = `weekly/sessions/${id}.json`; const busy = (v) => { if (W.retime && W.retime.id === id) { W.retime.busy = v; W.retime.start = start; W.retime.end = end; } const ae = document.activeElement; if (ae && ae.closest && ae.closest('#wk-admin-list form.wk-retime')) ae.blur(); /* Enter 로 저장해도 '저장 중…'이 그려지게 (입력 중이면 다시 그리지 않으므로 포커스를 뗀다) */ renderWeeklyView(); };
+    const entryOf = (st) => ({ startTime: st.startTime, endTime: st.endTime, courts: st.courts, courtsLabel: wkCourtsLabel(st) });
+    const differs = (ent, st) => { const w = entryOf(st); return Object.keys(w).some((k) => ent[k] !== w[k]); };
+    const syncIndex = (st, msg) => dataAdminUpdate('weekly/index.json', (cur) => { const idx = cur && typeof cur === 'object' ? cur : { v: 1, sessions: [] }; const ent = (idx.sessions || []).find((x) => x.id === id); if (!ent || !differs(ent, st)) return null; Object.assign(ent, entryOf(st)); idx.updatedAt = new Date().toISOString(); return idx; }, msg);
+    const settleSame = async (doc, text) => { /* 시간은 이미 같다 → 목록(index.json) 항목만 어긋나 있으면 맞춘다 (앞선 저장에서 목록 갱신이 실패했을 때의 복구) */ const st = wkSettings(doc); const ent = wkSessions().find((x) => x.id === id); const fixed = !!ent && differs(ent, st) && await syncIndex(st, `정기 모임 ${id} 목록 시간 맞춤`); W.retime = null; toast(fixed ? `${text} · 목록 표시를 맞췄습니다` : text); await weeklyRefresh(); renderWeeklyView(); };
+    const closedMsg = '지난 모임은 시간을 바꿀 수 없습니다.';
+    busy(true);
+    try {
+      let latest = null; try { latest = await wkReadSession(id); } catch {} if (!latest) latest = W.id === id && W.doc ? W.doc : (W.cache[id] || null); // 지금 알 수 있는 가장 최신 문서로 미리 계산
+      if (!latest) { alert('이 날짜의 파일을 찾지 못했습니다.'); return; }
+      if (wkClosed(latest)) { alert(closedMsg); return; }
+      const pre = wkRetimeDoc(latest, start, end);
+      if (pre.error) { alert(pre.error); return; }
+      if (pre.unchanged) { await settleSame(latest, '시간이 그대로입니다'); return; }
+      if (pre.dropped.length && !confirm(`새 시간(${start}~${end}) 밖의 경기 ${pre.dropped.length}개가 대진에서 빠집니다${pre.droppedPlayed ? ` (그중 ${pre.droppedPlayed}개는 완료 표시·점수가 있고, 함께 지워집니다)` : ''}.\n계속할까요?`)) return;
+      let res = null, fail = null;
+      const ok1 = await dataAdminUpdate(path, (cur) => { // 최신 파일 위에 다시 적용 (동시 저장이 있으면 repoAdminUpdate 가 다시 읽어 이 함수를 또 부른다)
+        res = null; fail = null;
+        if (!cur) { fail = '이 날짜의 파일을 찾지 못했습니다.'; return null; }
+        if (wkClosed(cur)) { fail = closedMsg; return null; }
+        const r = wkRetimeDoc(cur, start, end);
+        if (r.error) { fail = r.error; return null; }
+        if (r.unchanged) { fail = ''; return null; } // 그사이 누가 같은 시간으로 바꿈
+        if (r.dropped.length > pre.dropped.length || r.droppedPlayed > pre.droppedPlayed) { fail = '그사이 대진이나 완료 표시가 바뀌어, 확인한 것보다 많은 경기·기록이 빠지게 됩니다. 다시 눌러 확인해 주세요.'; return null; } // 확인받지 않은 삭제는 하지 않는다
+        res = r; return r.doc;
+      }, `정기 모임 ${id} 시간 변경 (${start}~${end})`);
+      if (fail) { alert(fail); return; }
+      if (!ok1 || !res) { if (fail === '') { let now = null; try { now = await dataRead(path); } catch {} await settleSame(now || { ...latest, settings: { ...(latest.settings || {}), startTime: start, endTime: end } }, '이미 그 시간으로 바뀌어 있습니다'); } return; } // 저장 실패 안내는 repoAdminUpdate 가 이미 했다
+      await wkProxyRefresh(id); // 프록시 캐시가 옛 문서(옛 경기 id)를 돌려주는 틈을 줄이려고 목록 갱신보다 먼저 맞춘다
+      let lost = 0; if (res.shift) { const stale = (op) => op.session === id && (op.op === 'edit' || (op.op === 'set' && /^(done|results)\./.test(String(op.path || '')))); lost = [...W.pending, ...W.failed].filter(stale).length; W.pending = W.pending.filter((op) => !stale(op)); W.failed = W.failed.filter((op) => !stale(op)); } // 경기 id 가 밀렸으면 이 기기에 남아 있던 옛 id 의 완료·점수·조 조정은 버린다 (다른 경기에 붙지 않게)
+      const st = wkSettings(res.doc);
+      let same = false; const ok2 = await dataAdminUpdate('weekly/index.json', (cur) => { same = false; const idx = cur && typeof cur === 'object' ? cur : { v: 1, sessions: [] }; const ent = (idx.sessions || []).find((x) => x.id === id); if (!ent) return null; if (!differs(ent, st)) { same = true; return null; } Object.assign(ent, entryOf(st)); idx.updatedAt = new Date().toISOString(); return idx; }, `정기 모임 ${id} 목록 시간 변경`) || same;
+      delete W.cache[id]; if (W.id === id) { W.doc = null; W.srvRev = -1; W.adjust = null; W.pick = null; W.score = null; W.cnEdit = false; } // 경기 id 가 바뀌었을 수 있으므로 고르던 것은 비운다
+      W.retime = null;
+      toast(`${fmtDate(res.doc.date || id)} 모임 시간을 ${st.startTime}~${st.endTime} 로 바꿨습니다${res.dropped.length ? ` · 경기 ${res.dropped.length}개 빠짐` : ''}${lost ? ` · 보내지 못한 완료·점수 ${lost}건은 버렸습니다 (다시 입력)` : ''}${ok2 ? '' : ' · 목록 표시는 갱신하지 못했습니다 (같은 시간으로 한 번 더 저장하면 맞춰집니다)'}`, lost || !ok2 ? 8000 : 5000);
+      await weeklyRefresh();
+    } finally { if (W.retime && W.retime.id === id) { W.retime.busy = false; renderWeeklyView(); } }
   }
   // ---- 관리자: 날짜 만들기 · 프록시 주소 ----
   $('#wk-form-session')?.addEventListener('submit', async (e) => {
