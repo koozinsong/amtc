@@ -3,7 +3,7 @@
  "id": "2026-12-19",
  "date": "2026-12-19",
  "status": "open",
- "rev": 1,
+ "rev": 2,
  "settings": {
   "startTime": "18:00",
   "endTime": "22:00",
@@ -12,9 +12,17 @@
   "courts": 2,
   "minWomenDoubles": 1
  },
- "attendance": {},
+ "attendance": {
+  "d7n39b9": {
+   "n": "고서영",
+   "g": "F",
+   "from": "18:00",
+   "until": "22:00"
+  }
+ },
  "schedule": null,
  "done": {},
  "results": {},
- "createdAt": "2026-12-18T01:35:28.205Z"
+ "createdAt": "2026-12-18T01:35:28.205Z",
+ "updatedAt": "2026-12-18T01:39:35.717Z"
 }
