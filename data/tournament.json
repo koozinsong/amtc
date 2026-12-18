@@ -19,7 +19,8 @@
       "until": "",
       "tag": "",
       "note": "3.5",
-      "active": true
+      "active": true,
+      "ntrpEnc": "Y+nmVmRtJJu/TmI/.FhEV5KKRtZXQRcnFquF1g+iLCA=="
     },
     {
       "id": "5fmcmmn",
@@ -29,7 +30,8 @@
       "until": "",
       "tag": "",
       "note": "4.0",
-      "active": true
+      "active": true,
+      "ntrpEnc": "qg+ODsmRfU038OZX.BrJDsS7qwqQ5K2q5QceKe1W1eQ=="
     },
     {
       "id": "zl3dxw4",
@@ -39,7 +41,8 @@
       "until": "",
       "tag": "",
       "note": "3.5",
-      "active": true
+      "active": true,
+      "ntrpEnc": "0m08Tu/Bd9H8mOFb.vSdElewfv8SpMD8P4pVAOKfU3Q=="
     },
     {
       "id": "dmesgcq",
@@ -49,7 +52,8 @@
       "until": "",
       "tag": "",
       "note": "3.0",
-      "active": true
+      "active": true,
+      "ntrpEnc": "Qu7WXoIb9f3AUJqh.Le2Kz2oEyfehpwfVejcrHsE6tg=="
     },
     {
       "id": "zwmdgdl",
@@ -59,7 +63,8 @@
       "until": "",
       "tag": "",
       "note": "3.5",
-      "active": true
+      "active": true,
+      "ntrpEnc": "AWMgaUFDgGa3qbp7.+0paY+uxMjGsr3II4jAvlcEPaQ=="
     },
     {
       "id": "lfv3spd",
@@ -69,7 +74,8 @@
       "until": "",
       "tag": "",
       "note": "3.5",
-      "active": true
+      "active": true,
+      "ntrpEnc": "tOJ+U0dVLxZ7I9Tm.fhNU6kl7sXJUr8VJ5L7aWx5z/g=="
     },
     {
       "id": "g7tkz2l",
@@ -79,7 +85,8 @@
       "until": "",
       "tag": "",
       "note": "4.0",
-      "active": true
+      "active": true,
+      "ntrpEnc": "6jAAq0fEF/rNO7lz.EkZq94jUVhq/cCx+24GfWGZ88Q=="
     },
     {
       "id": "9kvp25r",
@@ -89,7 +96,8 @@
       "until": "",
       "tag": "",
       "note": "3.5",
-      "active": true
+      "active": true,
+      "ntrpEnc": "qwB+a9S/JGmOWRRH.aqzhjSubLwjlH8rR4KKoqVgEOQ=="
     },
     {
       "id": "vfarder",
@@ -99,7 +107,8 @@
       "until": "",
       "tag": "",
       "note": "3.5",
-      "active": true
+      "active": true,
+      "ntrpEnc": "BL6yxm1aYGTR8PeZ.sI5uvRSGLZVNOnAz3hLsnlTWrw=="
     }
   ],
   "settings": {
@@ -136,6 +145,6 @@
   "schedule": null,
   "results": {},
   "editMode": false,
-  "publishedAt": "2026-12-18T02:59:48.163Z",
-  "ghTokenEnc": "19XO3RtCougfEI9A.1WIql6PD0LKWJfiMNUg9Vebc+X5VZVo0sjdmjDo12hyhzBWN7P3+3uwp1mNtDAV/nPSnySw0aIgvUVD1YiMFOr/BveRErXhP4M3DZO6TBW/iy4y2UrSEqmv4jk9LDK4Fl8JZNy9oLxzQuNK2QQ=="
+  "publishedAt": "2026-12-18T22:57:32.572Z",
+  "ghTokenEnc": "5KspcPtzmicTGXr4.Ybk37LxVxw6RSGhzykHh5fVzChwRpM1xNuY1qKs5uaetAXzI3MZsvqFKaKHEx79WDV44K6eRTaBzWg7HX4m+h4vrLYStoWUlAUt5CrUVUjUgLNU7wmlv6Fu8S/EfJ9ymJBjCw8TZfoK3dbMiaw=="
 }
