@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 17,
+ "rev": 18,
  "settings": {
   "startTime": "07:00",
   "endTime": "11:00",
@@ -65,7 +65,7 @@
   "g:1xdr3gy": {
    "n": "남1",
    "g": "M",
-   "from": "07:00",
+   "from": "07:30",
    "until": "10:00",
    "guest": true,
    "lv": 3.5
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T02:44:13.811Z"
+ "updatedAt": "2026-12-18T02:44:24.981Z"
 }
