@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 18,
+ "rev": 19,
  "settings": {
   "startTime": "07:00",
   "endTime": "11:00",
@@ -72,24 +72,24 @@
   }
  },
  "schedule": {
-  "seed": 685924,
+  "seed": 417343,
   "gen": 2,
   "fromSlot": 0,
-  "inputHash": "kfx6te",
-  "at": "2026-12-18T02:03:11.266Z",
-  "by": "d7n39b9",
+  "inputHash": "boaapv",
+  "at": "2026-12-18T02:45:34.191Z",
+  "by": "",
   "matches": [
    {
     "id": "s0c1",
     "slot": 0,
     "court": 1,
     "aIds": [
-     "p:g:tye30u",
-     "p:5fmcmmn"
+     "p:d7n39b9",
+     "p:g:1dd10t0"
     ],
     "bIds": [
      "p:i46yuk0",
-     "p:g:1xdr3gy"
+     "p:g:tye30u"
     ]
    },
    {
@@ -97,12 +97,12 @@
     "slot": 1,
     "court": 1,
     "aIds": [
-     "p:g:tye30u",
-     "p:i46yuk0"
+     "p:i46yuk0",
+     "p:5fmcmmn"
     ],
     "bIds": [
-     "p:g:1dd10t0",
-     "p:d7n39b9"
+     "p:g:tye30u",
+     "p:g:1xdr3gy"
     ]
    },
    {
@@ -110,12 +110,12 @@
     "slot": 2,
     "court": 1,
     "aIds": [
-     "p:zl3dxw4",
-     "p:vfarder"
+     "p:g:1xdr3gy",
+     "p:zl3dxw4"
     ],
     "bIds": [
      "p:5fmcmmn",
-     "p:g:1xdr3gy"
+     "p:vfarder"
     ]
    },
    {
@@ -127,8 +127,8 @@
      "p:g:tye30u"
     ],
     "bIds": [
-     "p:d7n39b9",
-     "p:g:1dd10t0"
+     "p:g:1dd10t0",
+     "p:d7n39b9"
     ]
    },
    {
@@ -136,12 +136,12 @@
     "slot": 4,
     "court": 1,
     "aIds": [
-     "p:5fmcmmn",
-     "p:zl3dxw4"
+     "p:zl3dxw4",
+     "p:vfarder"
     ],
     "bIds": [
      "p:g:1xdr3gy",
-     "p:vfarder"
+     "p:5fmcmmn"
     ]
    },
    {
@@ -150,11 +150,11 @@
     "court": 1,
     "aIds": [
      "p:i46yuk0",
-     "p:vfarder"
+     "p:g:1xdr3gy"
     ],
     "bIds": [
-     "p:g:tye30u",
-     "p:g:1xdr3gy"
+     "p:zl3dxw4",
+     "p:g:tye30u"
     ]
    },
    {
@@ -162,12 +162,12 @@
     "slot": 6,
     "court": 1,
     "aIds": [
-     "p:g:1dd10t0",
+     "p:d7n39b9",
      "p:5fmcmmn"
     ],
     "bIds": [
-     "p:d7n39b9",
-     "p:zl3dxw4"
+     "p:g:1dd10t0",
+     "p:vfarder"
     ]
    },
    {
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T02:44:24.981Z"
+ "updatedAt": "2026-12-18T02:45:35.747Z"
 }
