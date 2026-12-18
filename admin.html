@@ -43,7 +43,7 @@
 <script>
 (async () => {
   const ADMIN_SALT = 'amtc-v1';
-  const ADMIN_HASH = '0000000000000000000000000000000000000000000000000000000000000000'; // PBKDF2 120k 검증값 (app.js 와 동일)
+  const ADMIN_HASH = '93ca2f93918b7f5ad68d599c017afd3e4b54d62b3d1beca34fddfb844f4e003b'; // PBKDF2 120k 검증값 (app.js 와 동일)
   const verifier = async (pw) => { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(ADMIN_SALT + '-verify'), iterations: 120000, hash: 'SHA-256' }, base, 256); return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join(''); };
   const ok = async (pw) => !!pw && (await verifier(pw)) === ADMIN_HASH;
   // 로그인 성공 → 같은 페이지 안에 관리자 앱(index.html 의 화면)을 불러와 편집 모드로 실행

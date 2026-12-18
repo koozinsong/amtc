@@ -22,7 +22,7 @@
   };
   // ================= 관리자 인증 + NTRP 암호화 (AES-GCM, PBKDF2) =================
   const ADMIN_SALT = 'amtc-v1';
-  const ADMIN_HASH = '0000000000000000000000000000000000000000000000000000000000000000'; // PBKDF2-SHA256(비밀번호, salt 'amtc-v1-verify', 120000회) — 느린 검증값 (오프라인 추측 비용 증가)
+  const ADMIN_HASH = '93ca2f93918b7f5ad68d599c017afd3e4b54d62b3d1beca34fddfb844f4e003b'; // PBKDF2-SHA256(비밀번호, salt 'amtc-v1-verify', 120000회) — 느린 검증값 (오프라인 추측 비용 증가)
   const PW_KEY = 'amtc.pw';
   let adminKey = null; const ntrp = new Map(); // playerId -> NTRP 평문 (메모리에만)
   const b64 = (u8) => { let r = ''; for (let i = 0; i < u8.length; i += 0x8000) r += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(r); }; // 큰 배열도 안전 (spread 인자 한도 회피)
@@ -1835,7 +1835,7 @@
     return ok;
   }
   const PROXY_VERSION_NEED = 10; // 이 앱이 기대하는 프록시 코드 버전 (Code.gs PROXY_VERSION): 2 = 비밀번호 검사 + 완료 표시 7일 유예, 3 = 경기 기록(results), 4 = 코트 번호(courtNames), 5 = 코트 예약(op courts → data/courts.json), 6 = 참석의 양보 표시(y), 7 = 게스트 NTRP(lv), 8 = 대회(tour-create·tour-set·tour-archive·tour-del, index.json 의 tours), 9 = 같은 날짜에 대회 여러 개(id <날짜>t, t2 … t9) + 참가자 가져오기(copyFrom), 10 = 대회 조 최종 수정(대회 후 7일까지 edit, 점수 유지) + 지난 대회도 목록에서 빼기(tour-del)
-  const WK_PW_HASH = '0000000000000000000000000000000000000000000000000000000000000000'; // 대진표 비밀번호 검증값 = PBKDF2-SHA256(비밀번호, 'amtc-wk-verify', 120000회). 이 기기에서 비밀번호가 맞는지 확인하는 용도 (공개 값이라 서버 인증에는 쓰지 않는다 — 서버는 WK_KEY_STORE 의 열쇠를 확인). 비밀번호 평문은 코드 어디에도 없다
+  const WK_PW_HASH = '9434175d27dc56defe824419f380be67ab73652b3191949d21282e4afe76c890'; // 대진표 비밀번호 검증값 = PBKDF2-SHA256(비밀번호, 'amtc-wk-verify', 120000회). 이 기기에서 비밀번호가 맞는지 확인하는 용도 (공개 값이라 서버 인증에는 쓰지 않는다 — 서버는 WK_KEY_STORE 의 열쇠를 확인). 비밀번호 평문은 코드 어디에도 없다
   const WK_AUTH_KEY = 'amtc.wk.auth'; // (옛 방식) 검증값 저장 자리 — 이제 쓰지 않고, 남아 있으면 지운다
   const WK_KEY_STORE = 'amtc.wk.key'; // 이 기기에서 비밀번호를 맞추면 저장하는 '열쇠' = PBKDF2-SHA256(비밀번호, 'amtc-wk-key', 120000회). 서버(Code.gs)는 SHA-256(열쇠)만 알고 있어, 공개된 코드만으로는 열쇠를 만들 수 없다
   async function wkDeriveHex(pw, salt) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']); const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 120000, hash: 'SHA-256' }, base, 256); return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
