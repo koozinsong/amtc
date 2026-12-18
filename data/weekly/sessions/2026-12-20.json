@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 22,
+ "rev": 23,
  "settings": {
   "startTime": "07:00",
   "endTime": "11:00",
@@ -98,11 +98,11 @@
     "court": 1,
     "aIds": [
      "p:g:1xdr3gy",
-     "p:5fmcmmn"
+     "p:i46yuk0"
     ],
     "bIds": [
      "p:g:tye30u",
-     "p:i46yuk0"
+     "p:5fmcmmn"
     ]
    },
    {
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T02:47:12.729Z"
+ "updatedAt": "2026-12-18T02:47:22.636Z"
 }
