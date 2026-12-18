@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 59,
+ "rev": 60,
  "settings": {
   "startTime": "07:00",
   "endTime": "12:00",
@@ -72,11 +72,11 @@
   }
  },
  "schedule": {
-  "seed": 801933,
-  "gen": 2,
+  "seed": 95754,
+  "gen": 3,
   "fromSlot": 0,
   "inputHash": "1v0fy3v",
-  "at": "2026-12-18T23:10:13.335Z",
+  "at": "2026-12-18T23:14:05.218Z",
   "by": "d7n39b9",
   "matches": [
    {
@@ -84,12 +84,12 @@
     "slot": 0,
     "court": 1,
     "aIds": [
-     "p:i46yuk0",
-     "p:g:tye30u"
-    ],
-    "bIds": [
      "p:g:1dd10t0",
      "p:d7n39b9"
+    ],
+    "bIds": [
+     "p:i46yuk0",
+     "p:g:tye30u"
     ]
    },
    {
@@ -123,12 +123,12 @@
     "slot": 3,
     "court": 1,
     "aIds": [
-     "p:i46yuk0",
-     "p:zl3dxw4"
-    ],
-    "bIds": [
      "p:g:tye30u",
      "p:g:1xdr3gy"
+    ],
+    "bIds": [
+     "p:i46yuk0",
+     "p:zl3dxw4"
     ]
    },
    {
@@ -136,12 +136,12 @@
     "slot": 4,
     "court": 1,
     "aIds": [
-     "p:i46yuk0",
-     "p:g:1xdr3gy"
-    ],
-    "bIds": [
      "p:g:1dd10t0",
      "p:5fmcmmn"
+    ],
+    "bIds": [
+     "p:i46yuk0",
+     "p:g:1xdr3gy"
     ]
    },
    {
@@ -149,12 +149,12 @@
     "slot": 5,
     "court": 1,
     "aIds": [
-     "p:g:tye30u",
-     "p:zl3dxw4"
-    ],
-    "bIds": [
      "p:i46yuk0",
      "p:5fmcmmn"
+    ],
+    "bIds": [
+     "p:g:tye30u",
+     "p:zl3dxw4"
     ]
    },
    {
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T23:10:14.839Z"
+ "updatedAt": "2026-12-18T23:14:06.433Z"
 }
