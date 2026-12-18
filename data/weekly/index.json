@@ -2,6 +2,15 @@
  "v": 1,
  "sessions": [
   {
+   "id": "2026-12-20",
+   "date": "2026-12-20",
+   "courts": 1,
+   "matchMinutes": 30,
+   "startTime": "07:00",
+   "endTime": "11:00",
+   "courtsLabel": "코트 1면"
+  },
+  {
    "id": "2026-12-19",
    "date": "2026-12-19",
    "courts": 2,
@@ -17,6 +26,6 @@
   "d7n39b9": 3
  },
  "proxy": "https://script.google.com/macros/s/AKfycbzBXkGcHmmYgN8s5LOFvWvyXIBqsVw13PU3wt5IYYNNtIUIg2GOwhvB08zCuSeJsz_GrA/exec",
- "updatedAt": "2026-12-18T01:36:43.121Z",
+ "updatedAt": "2026-12-18T01:55:04.993Z",
  "levelsAt": "2026-12-18T01:35:33.963Z"
 }
