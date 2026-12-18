@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 9,
+ "rev": 10,
  "settings": {
   "startTime": "07:00",
   "endTime": "11:00",
@@ -61,6 +61,14 @@
    "until": "10:00",
    "guest": true,
    "lv": 3
+  },
+  "g:1xdr3gy": {
+   "n": "남1",
+   "g": "M",
+   "from": "07:00",
+   "until": "10:00",
+   "guest": true,
+   "lv": 3.5
   }
  },
  "schedule": {
@@ -154,5 +162,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-18T01:59:21.764Z"
+ "updatedAt": "2026-12-18T01:59:39.004Z"
 }
