@@ -1,0 +1,150 @@
+{
+  "players": [
+    {
+      "id": "d7n39b9",
+      "name": "서영",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "",
+      "active": true,
+      "ntrpEnc": "IBOPr0EmPLQPo0r5.Io7HHzAi2aPFdhSb2MlBHububw=="
+    },
+    {
+      "id": "i46yuk0",
+      "name": "희연",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true,
+      "ntrpEnc": "Y+nmVmRtJJu/TmI/.FhEV5KKRtZXQRcnFquF1g+iLCA=="
+    },
+    {
+      "id": "5fmcmmn",
+      "name": "영균",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "4.0",
+      "active": true,
+      "ntrpEnc": "qg+ODsmRfU038OZX.BrJDsS7qwqQ5K2q5QceKe1W1eQ=="
+    },
+    {
+      "id": "zl3dxw4",
+      "name": "종민",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true,
+      "ntrpEnc": "0m08Tu/Bd9H8mOFb.vSdElewfv8SpMD8P4pVAOKfU3Q=="
+    },
+    {
+      "id": "dmesgcq",
+      "name": "미정",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.0",
+      "active": true,
+      "ntrpEnc": "Qu7WXoIb9f3AUJqh.Le2Kz2oEyfehpwfVejcrHsE6tg=="
+    },
+    {
+      "id": "zwmdgdl",
+      "name": "아름",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true,
+      "ntrpEnc": "AWMgaUFDgGa3qbp7.+0paY+uxMjGsr3II4jAvlcEPaQ=="
+    },
+    {
+      "id": "lfv3spd",
+      "name": "고은",
+      "gender": "F",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true,
+      "ntrpEnc": "tOJ+U0dVLxZ7I9Tm.fhNU6kl7sXJUr8VJ5L7aWx5z/g=="
+    },
+    {
+      "id": "g7tkz2l",
+      "name": "현규",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "4.0",
+      "active": true,
+      "ntrpEnc": "6jAAq0fEF/rNO7lz.EkZq94jUVhq/cCx+24GfWGZ88Q=="
+    },
+    {
+      "id": "9kvp25r",
+      "name": "범택",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true,
+      "ntrpEnc": "qwB+a9S/JGmOWRRH.aqzhjSubLwjlH8rR4KKoqVgEOQ=="
+    },
+    {
+      "id": "vfarder",
+      "name": "원진",
+      "gender": "M",
+      "from": "",
+      "until": "",
+      "tag": "",
+      "note": "3.5",
+      "active": true,
+      "ntrpEnc": "BL6yxm1aYGTR8PeZ.sI5uvRSGLZVNOnAz3hLsnlTWrw=="
+    }
+  ],
+  "settings": {
+    "name": "",
+    "date": "",
+    "mode": "rotation",
+    "discipline": "doubles",
+    "teamCount": 2,
+    "format": "groups",
+    "groupCount": 2,
+    "advance": 2,
+    "thirdPlace": true,
+    "courts": 2,
+    "startTime": "09:00",
+    "endTime": "",
+    "matchMinutes": 30,
+    "breakMinutes": 0,
+    "minWomenDoubles": 1,
+    "maxGames": 6,
+    "venue": {
+      "name": "",
+      "time": "",
+      "addr": "",
+      "phone": "",
+      "menu": "",
+      "note": ""
+    },
+    "fmMenEqual": true,
+    "mustFace": "",
+    "sameNtrpGame": "",
+    "avoidPairs": ""
+  },
+  "units": [],
+  "schedule": null,
+  "results": {},
+  "editMode": false,
+  "publishedAt": "2026-12-18T22:57:32.572Z",
+  "ghTokenEnc": "5KspcPtzmicTGXr4.Ybk37LxVxw6RSGhzykHh5fVzChwRpM1xNuY1qKs5uaetAXzI3MZsvqFKaKHEx79WDV44K6eRTaBzWg7HX4m+h4vrLYStoWUlAUt5CrUVUjUgLNU7wmlv6Fu8S/EfJ9ymJBjCw8TZfoK3dbMiaw=="
+}

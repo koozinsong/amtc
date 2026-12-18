@@ -1,0 +1,192 @@
+{
+ "v": 1,
+ "id": "2026-12-20",
+ "date": "2026-12-20",
+ "status": "open",
+ "rev": 53,
+ "settings": {
+  "startTime": "07:00",
+  "endTime": "11:00",
+  "matchMinutes": 30,
+  "breakMinutes": 0,
+  "courts": 1,
+  "minWomenDoubles": 1,
+  "courtNames": [
+   "3"
+  ]
+ },
+ "attendance": {
+  "d7n39b9": {
+   "n": "고서영",
+   "g": "F",
+   "from": "07:00",
+   "until": "11:00"
+  },
+  "i46yuk0": {
+   "n": "서희연",
+   "g": "F",
+   "from": "07:00",
+   "until": "10:00"
+  },
+  "5fmcmmn": {
+   "n": "임영균",
+   "g": "M",
+   "from": "07:00",
+   "until": "11:00"
+  },
+  "g:1dd10t0": {
+   "n": "은희",
+   "g": "F",
+   "from": "07:00",
+   "until": "11:00",
+   "guest": true,
+   "lv": 3
+  },
+  "zl3dxw4": {
+   "n": "이종민",
+   "g": "M",
+   "from": "08:00",
+   "until": "11:00"
+  },
+  "vfarder": {
+   "n": "윤원진",
+   "g": "M",
+   "from": "10:00",
+   "until": "11:00"
+  },
+  "g:tye30u": {
+   "n": "민선",
+   "g": "F",
+   "from": "07:00",
+   "until": "10:00",
+   "guest": true,
+   "lv": 3
+  },
+  "g:1xdr3gy": {
+   "n": "동규",
+   "g": "M",
+   "from": "07:30",
+   "until": "11:00",
+   "guest": true,
+   "lv": 3.5
+  }
+ },
+ "schedule": {
+  "seed": 417343,
+  "gen": 2,
+  "fromSlot": 0,
+  "inputHash": "boaapv",
+  "at": "2026-12-18T02:45:34.191Z",
+  "by": "",
+  "matches": [
+   {
+    "id": "s0c1",
+    "slot": 0,
+    "court": 1,
+    "aIds": [
+     "p:d7n39b9",
+     "p:g:1dd10t0"
+    ],
+    "bIds": [
+     "p:i46yuk0",
+     "p:g:tye30u"
+    ]
+   },
+   {
+    "id": "s1c1",
+    "slot": 1,
+    "court": 1,
+    "aIds": [
+     "p:g:1xdr3gy",
+     "p:i46yuk0"
+    ],
+    "bIds": [
+     "p:g:tye30u",
+     "p:5fmcmmn"
+    ]
+   },
+   {
+    "id": "s2c1",
+    "slot": 2,
+    "court": 1,
+    "aIds": [
+     "p:g:1xdr3gy",
+     "p:d7n39b9"
+    ],
+    "bIds": [
+     "p:5fmcmmn",
+     "p:g:1dd10t0"
+    ]
+   },
+   {
+    "id": "s3c1",
+    "slot": 3,
+    "court": 1,
+    "aIds": [
+     "p:i46yuk0",
+     "p:d7n39b9"
+    ],
+    "bIds": [
+     "p:g:1dd10t0",
+     "p:g:tye30u"
+    ]
+   },
+   {
+    "id": "s4c1",
+    "slot": 4,
+    "court": 1,
+    "aIds": [
+     "p:zl3dxw4",
+     "p:i46yuk0"
+    ],
+    "bIds": [
+     "p:g:1xdr3gy",
+     "p:5fmcmmn"
+    ]
+   },
+   {
+    "id": "s5c1",
+    "slot": 5,
+    "court": 1,
+    "aIds": [
+     "p:zl3dxw4",
+     "p:i46yuk0"
+    ],
+    "bIds": [
+     "p:g:1xdr3gy",
+     "p:g:tye30u"
+    ]
+   },
+   {
+    "id": "s6c1",
+    "slot": 6,
+    "court": 1,
+    "aIds": [
+     "p:d7n39b9",
+     "p:5fmcmmn"
+    ],
+    "bIds": [
+     "p:g:1dd10t0",
+     "p:vfarder"
+    ]
+   },
+   {
+    "id": "s7c1",
+    "slot": 7,
+    "court": 1,
+    "aIds": [
+     "p:d7n39b9",
+     "p:zl3dxw4"
+    ],
+    "bIds": [
+     "p:g:1dd10t0",
+     "p:5fmcmmn"
+    ]
+   }
+  ]
+ },
+ "done": {},
+ "results": {},
+ "createdAt": "2026-12-18T01:55:04.987Z",
+ "updatedAt": "2026-12-18T22:24:10.560Z"
+}
