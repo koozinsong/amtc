@@ -7,7 +7,7 @@
    "courts": 1,
    "matchMinutes": 30,
    "startTime": "07:00",
-   "endTime": "11:00",
+   "endTime": "12:00",
    "courtsLabel": "코트 1면"
   }
  ],
@@ -26,6 +26,6 @@
   "vfarder": 3.5
  },
  "proxy": "https://script.google.com/macros/s/AKfycbzBXkGcHmmYgN8s5LOFvWvyXIBqsVw13PU3wt5IYYNNtIUIg2GOwhvB08zCuSeJsz_GrA/exec",
- "updatedAt": "2026-12-18T22:57:42.462Z",
+ "updatedAt": "2026-12-18T23:04:14.971Z",
  "levelsAt": "2026-12-18T22:57:42.462Z"
 }
