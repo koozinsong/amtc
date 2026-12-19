@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 110,
+ "rev": 111,
  "settings": {
   "startTime": "07:00",
   "endTime": "12:00",
@@ -72,20 +72,20 @@
   }
  },
  "schedule": {
-  "seed": 931611,
-  "gen": 4,
+  "seed": 80304,
+  "gen": 5,
   "fromSlot": 0,
   "inputHash": "1v0fy3v",
-  "at": "2026-12-18T23:53:18.909Z",
-  "by": "",
+  "at": "2026-12-19T00:04:51.255Z",
+  "by": "d7n39b9",
   "matches": [
    {
     "id": "s0c1",
     "slot": 0,
     "court": 1,
     "aIds": [
-     "p:g:tye30u",
-     "p:i46yuk0"
+     "p:i46yuk0",
+     "p:g:tye30u"
     ],
     "bIds": [
      "p:d7n39b9",
@@ -97,11 +97,11 @@
     "slot": 1,
     "court": 1,
     "aIds": [
-     "p:i46yuk0",
+     "p:g:1dd10t0",
      "p:g:1xdr3gy"
     ],
     "bIds": [
-     "p:g:1dd10t0",
+     "p:g:tye30u",
      "p:5fmcmmn"
     ]
    },
@@ -115,7 +115,7 @@
     ],
     "bIds": [
      "p:d7n39b9",
-     "p:g:1xdr3gy"
+     "p:zl3dxw4"
     ]
    },
    {
@@ -123,12 +123,12 @@
     "slot": 3,
     "court": 1,
     "aIds": [
-     "p:g:1dd10t0",
-     "p:zl3dxw4"
-    ],
-    "bIds": [
      "p:g:tye30u",
      "p:g:1xdr3gy"
+    ],
+    "bIds": [
+     "p:i46yuk0",
+     "p:zl3dxw4"
     ]
    },
    {
@@ -136,11 +136,11 @@
     "slot": 4,
     "court": 1,
     "aIds": [
-     "p:i46yuk0",
+     "p:g:1dd10t0",
      "p:5fmcmmn"
     ],
     "bIds": [
-     "p:g:1dd10t0",
+     "p:i46yuk0",
      "p:g:1xdr3gy"
     ]
    },
@@ -153,7 +153,7 @@
      "p:zl3dxw4"
     ],
     "bIds": [
-     "p:d7n39b9",
+     "p:i46yuk0",
      "p:5fmcmmn"
     ]
    },
@@ -162,12 +162,12 @@
     "slot": 6,
     "court": 1,
     "aIds": [
-     "p:vfarder",
+     "p:d7n39b9",
      "p:g:1xdr3gy"
     ],
     "bIds": [
-     "p:zl3dxw4",
-     "p:5fmcmmn"
+     "p:g:1dd10t0",
+     "p:vfarder"
     ]
    },
    {
@@ -176,11 +176,11 @@
     "court": 1,
     "aIds": [
      "p:g:1dd10t0",
-     "p:vfarder"
+     "p:zl3dxw4"
     ],
     "bIds": [
      "p:d7n39b9",
-     "p:zl3dxw4"
+     "p:vfarder"
     ]
    }
   ]
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-19T00:03:43.740Z"
+ "updatedAt": "2026-12-19T00:04:52.412Z"
 }
