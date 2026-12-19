@@ -3,7 +3,7 @@
  "id": "2026-12-20",
  "date": "2026-12-20",
  "status": "open",
- "rev": 117,
+ "rev": 118,
  "settings": {
   "startTime": "07:00",
   "endTime": "12:00",
@@ -154,7 +154,7 @@
     ],
     "bIds": [
      "p:i46yuk0",
-     "p:5fmcmmn"
+     "p:g:1xdr3gy"
     ]
    },
    {
@@ -188,5 +188,5 @@
  "done": {},
  "results": {},
  "createdAt": "2026-12-18T01:55:04.987Z",
- "updatedAt": "2026-12-19T00:07:00.790Z"
+ "updatedAt": "2026-12-19T00:07:08.772Z"
 }
